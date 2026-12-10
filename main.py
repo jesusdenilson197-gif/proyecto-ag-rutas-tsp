@@ -117,10 +117,11 @@ def main() -> None:
     mejor_dist_ag = float(mejor_corrida["mejor_distancia"])
 
     graficar_convergencia(
-        resultados_corridas=resultados_ag,
-        dist_voraz=dist_voraz,
-        dist_aleatoria=dist_aleatoria,
-        salida_png="results/convergencia.png",
+     resultados_corridas=resultados_ag,
+     dist_voraz=dist_voraz,
+     dist_aleatoria=dist_aleatoria,
+     salida_png="results/convergencia.png",
+     mostrar_ventana=True,
     )
 
     graficar_comparacion_rutas(
@@ -133,6 +134,7 @@ def main() -> None:
         ruta_ag=mejor_ruta_ag,
         dist_ag=mejor_dist_ag,
         salida_png="results/comparacion_rutas.png",
+        mostrar_ventana=True,
     )
 
     guardar_resumen_csv(filas_resumen, salida_csv="results/resumen_experimentos.csv")
