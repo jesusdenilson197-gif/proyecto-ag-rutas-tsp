@@ -1,6 +1,8 @@
 import csv
 import os
 from typing import Dict, List
+import matplotlib
+matplotlib.use("MacOSX")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -12,7 +14,7 @@ def graficar_convergencia(
     salida_png: str = "results/convergencia.png",
     mostrar_ventana: bool = True,
 ) -> None:
-    """Genera la gráfica de convergencia y opcionalmente la muestra en ventana emergente."""
+    """Genera la gráfica de convergencia (mejor distancia y promedio poblacional por generación)."""
     os.makedirs(os.path.dirname(salida_png), exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
@@ -68,7 +70,7 @@ def graficar_comparacion_rutas(
     salida_png: str = "results/comparacion_rutas.png",
     mostrar_ventana: bool = True,
 ) -> None:
-    """Compara visualmente las rutas y opcionalmente abre una ventana emergente."""
+    """Compara visualmente las rutas obtenidas por búsqueda aleatoria, vecino más cercano y AG."""
     os.makedirs(os.path.dirname(salida_png), exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(16, 5))
 
@@ -101,3 +103,17 @@ def graficar_comparacion_rutas(
         plt.show()
     else:
         plt.close(fig)
+
+
+def guardar_resumen_csv(
+    filas: List[Dict[str, object]],
+    salida_csv: str = "results/resumen_experimentos.csv",
+) -> None:
+    """Guarda la tabla resumen de experimentos para facilitar la redacción del informe."""
+    os.makedirs(os.path.dirname(salida_csv), exist_ok=True)
+    if not filas:
+        return
+    with open(salida_csv, mode="w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(filas[0].keys()))
+        writer.writeheader()
+        writer.writerows(filas)
