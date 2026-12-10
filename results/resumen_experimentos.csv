@@ -1,0 +1,6 @@
+metodo,semilla,poblacion,generaciones,prob_cruce,prob_mutacion,tipo_mutacion,mejor_distancia,aptitud_max,mejora_vs_voraz_pct
+"Búsqueda Aleatoria (5,000 iter.)",42,-,-,-,-,-,799.81,0.00125,-80.81
+Vecino Más Cercano (Voraz),42,-,-,-,-,-,442.36,0.002261,0.0
+AG Corrida 1,101,120,250,0.85,0.15,intercambio,398.9,0.002507,9.83
+AG Corrida 2,202,120,250,0.85,0.25,inversion,368.78,0.002712,16.63
+AG Corrida 3,303,160,250,0.9,0.3,inversion,401.21,0.002492,9.3
