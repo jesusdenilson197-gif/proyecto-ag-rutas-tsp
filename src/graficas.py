@@ -10,12 +10,12 @@ def graficar_convergencia(
     dist_voraz: float,
     dist_aleatoria: float,
     salida_png: str = "results/convergencia.png",
+    mostrar_ventana: bool = True,
 ) -> None:
-    """Genera la gráfica de convergencia (mejor distancia y promedio poblacional por generación)."""
+    """Genera la gráfica de convergencia y opcionalmente la muestra en ventana emergente."""
     os.makedirs(os.path.dirname(salida_png), exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
-    # Panel 1: Mejor distancia acumulada por generación
     ax1 = axes[0]
     for idx, res in enumerate(resultados_corridas, start=1):
         params = res["parametros"]
@@ -36,7 +36,6 @@ def graficar_convergencia(
     ax1.grid(True, alpha=0.3)
     ax1.legend(fontsize=8)
 
-    # Panel 2: Distancia promedio de la población por generación
     ax2 = axes[1]
     for idx, res in enumerate(resultados_corridas, start=1):
         hist_prom = res["historial_prom_dist"]
@@ -51,7 +50,10 @@ def graficar_convergencia(
 
     plt.tight_layout()
     plt.savefig(salida_png, dpi=200)
-    plt.close(fig)
+    if mostrar_ventana:
+        plt.show()
+    else:
+        plt.close(fig)
 
 
 def graficar_comparacion_rutas(
@@ -64,8 +66,9 @@ def graficar_comparacion_rutas(
     ruta_ag: List[int],
     dist_ag: float,
     salida_png: str = "results/comparacion_rutas.png",
+    mostrar_ventana: bool = True,
 ) -> None:
-    """Compara visualmente las rutas obtenidas por búsqueda aleatoria, vecino más cercano y AG."""
+    """Compara visualmente las rutas y opcionalmente abre una ventana emergente."""
     os.makedirs(os.path.dirname(salida_png), exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(16, 5))
 
@@ -94,18 +97,7 @@ def graficar_comparacion_rutas(
 
     plt.tight_layout()
     plt.savefig(salida_png, dpi=200)
-    plt.close(fig)
-
-
-def guardar_resumen_csv(
-    filas: List[Dict[str, object]],
-    salida_csv: str = "results/resumen_experimentos.csv",
-) -> None:
-    """Guarda la tabla resumen de experimentos para facilitar la redacción del informe."""
-    os.makedirs(os.path.dirname(salida_csv), exist_ok=True)
-    if not filas:
-        return
-    with open(salida_csv, mode="w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(filas[0].keys()))
-        writer.writeheader()
-        writer.writerows(filas)
+    if mostrar_ventana:
+        plt.show()
+    else:
+        plt.close(fig)
