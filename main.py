@@ -6,7 +6,12 @@ from src.generador_datos import (
     construir_matriz_distancias,
     generar_puntos_entrega,
 )
-from src.graficas import graficar_comparacion_rutas, graficar_convergencia, guardar_resumen_csv
+from src.graficas import (
+    graficar_comparacion_rutas,
+    graficar_convergencia,
+    guardar_resumen_csv,
+    mostrar_figuras_juntas,
+)
 from src.linea_base import busqueda_aleatoria, vecino_mas_cercano
 
 
@@ -116,15 +121,14 @@ def main() -> None:
     mejor_ruta_ag = list(mejor_corrida["mejor_ruta"])
     mejor_dist_ag = float(mejor_corrida["mejor_distancia"])
 
-    graficar_convergencia(
+    fig_conv = graficar_convergencia(
         resultados_corridas=resultados_ag,
         dist_voraz=dist_voraz,
         dist_aleatoria=dist_aleatoria,
         salida_png="results/convergencia.png",
-        mostrar_ventana=True,
     )
 
-    graficar_comparacion_rutas(
+    fig_rutas = graficar_comparacion_rutas(
         coords=coords,
         nombres=nombres,
         ruta_aleatoria=list(res_aleatoria["mejor_ruta"]),
@@ -134,7 +138,6 @@ def main() -> None:
         ruta_ag=mejor_ruta_ag,
         dist_ag=mejor_dist_ag,
         salida_png="results/comparacion_rutas.png",
-        mostrar_ventana=True,
     )
 
     guardar_resumen_csv(filas_resumen, salida_csv="results/resumen_experimentos.csv")
@@ -144,6 +147,8 @@ def main() -> None:
         print(fila)
     print(f"\nMejor ruta encontrada por el AG (distancia {mejor_dist_ag:.2f}): {mejor_ruta_ag}")
     print("Archivos generados en results/: convergencia.png, comparacion_rutas.png, resumen_experimentos.csv")
+
+    mostrar_figuras_juntas(fig_conv, fig_rutas)
 
 
 if __name__ == "__main__":
